@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+<title id="title">ESG law map</title>
+<desc id="desc">A world map with highlighted jurisdictions and a panel of environmental laws.</desc>
+<rect width="1200" height="750" fill="#f4f6f3"/>
+<rect x="36" y="36" width="1128" height="678" rx="28" fill="#ffffff" stroke="#d5ddd8"/>
+<text x="72" y="92" fill="#2f5d4a" font-family="Georgia, serif" font-size="22" letter-spacing="3">LAWS AND REGULATIONS</text>
+<text x="72" y="148" fill="#14211d" font-family="Georgia, serif" font-size="54">Environmental and ESG law</text>
+<text x="72" y="196" fill="#5a6862" font-family="Arial, sans-serif" font-size="18">Thirteen jurisdictions · official sources · snapshot 30 Nov 2026</text>
+<rect x="72" y="230" width="640" height="420" rx="18" fill="#e7eef2"/>
+<g fill="#2f5d4a" stroke="#ffffff" stroke-width="2">
+<ellipse cx="210" cy="390" rx="70" ry="48"/>
+<ellipse cx="250" cy="470" rx="36" ry="52"/>
+<path d="M300 340c40-20 90-10 120 20 30 28 28 70-8 92-40 24-110 10-140-28-22-28-16-64 28-84z"/>
+<path d="M470 360c50-30 130-20 160 18 24 30 10 68-28 82-48 18-120-4-146-40-16-22-10-46 14-60z"/>
+<ellipse cx="560" cy="470" rx="28" ry="40"/>
+<path d="M250 330c80-36 180-30 250 8 10 6 8 16-2 18-70 10-160 4-230-16-12-4-14-14-18-10z"/>
+</g>
+<circle cx="620" cy="500" r="8" fill="#2f5d4a" stroke="#e2b15a" stroke-width="3"/>
+<text x="72" y="680" fill="#5a6862" font-family="Arial, sans-serif" font-size="14">Dark green: a recent update · Gold ring: new since your last visit</text>
+<rect x="748" y="230" width="380" height="420" rx="18" fill="#ffffff" stroke="#e4ebe6"/>
+<text x="776" y="274" fill="#2f5d4a" font-family="Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">EUROPEAN UNION</text>
+<text x="776" y="316" fill="#14211d" font-family="Georgia, serif" font-size="32">CSRD, as amended</text>
+<text x="776" y="352" fill="#14211d" font-family="Arial, sans-serif" font-size="16">Reporting is kept, for fewer and larger companies.</text>
+<text x="776" y="392" fill="#5a6862" font-family="Arial, sans-serif" font-size="14">Above €450 million and 1,000 employees.</text>
+<text x="776" y="416" fill="#5a6862" font-family="Arial, sans-serif" font-size="14">Transposition by 19 March 2027.</text>
+<rect x="776" y="444" width="92" height="26" rx="13" fill="#e7f0eb"/>
+<text x="822" y="462" fill="#2f5d4a" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">Phasing in</text>
+<rect x="776" y="520" width="320" height="96" rx="12" fill="#f4f6f3" stroke="#d5ddd8" stroke-dasharray="4 4"/>
+<text x="796" y="556" fill="#14211d" font-family="Arial, sans-serif" font-size="13" font-weight="700">DEEPER DETAIL</text>
+<rect x="980" y="538" width="48" height="22" rx="11" fill="#14211d"/>
+<text x="1004" y="553" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">PRO</text>
+<text x="796" y="586" fill="#5a6862" font-family="Arial, sans-serif" font-size="13">Locked in this edition. No payment.</text>
+</svg>

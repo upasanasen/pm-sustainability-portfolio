@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive map of recent environmental and ESG laws for sustainability teams. Curated from official sources, with a short summary for every instrument.">
+<title>ESG law map | Upasana Sen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#detail">Skip to the selected laws</a>
+<header class="site-header">
+  <a class="brand" href="../../">Upasana Sen</a>
+  <nav aria-label="Portfolio">
+    <a href="../../">← Back to portfolio</a>
+  </nav>
+</header>
+<main class="page">
+  <p class="kicker">06 / Selected work · Laws and regulations</p>
+  <h1>Environmental and ESG law, by country.</h1>
+  <p class="lede">A map for sustainability teams. Open a jurisdiction to see what changed, who it reaches, and the deadline that matters. The short record is free. The longer brief is marked Pro and is not for sale in this edition.</p>
+
+  <div class="layers" role="group" aria-label="Map layers">
+    <button type="button" class="layer" data-status="available" data-label="Laws and regulations" aria-pressed="true">Laws and regulations</button>
+    <button type="button" class="layer soon" data-status="coming_soon" data-label="Corporate sustainability news" aria-pressed="false">Corporate news · coming soon</button>
+    <button type="button" class="layer soon" data-status="coming_soon" data-label="Startups and ideas" aria-pressed="false">Startups and ideas · coming soon</button>
+  </div>
+  <p id="layer-note" class="layer-note" role="status"></p>
+  <div id="visit-banner" class="visit" role="status"><span class="dot"></span><p>Checking this browser for your last visit.</p></div>
+
+  <div class="layout">
+    <section class="map-card" aria-label="World map">
+      <div class="map-toolbar">
+        <p id="hover-name">Hover or tap a country</p>
+        <p>Dark green means a recent update</p>
+      </div>
+      <div id="map-slot"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch recent"></i> Recent update in this edition</span>
+        <span><i class="swatch new"></i> New since your last visit</span>
+        <span><i class="swatch plain"></i> Not covered yet</span>
+      </div>
+    </section>
+    <aside class="panel" id="panel">
+      <label class="sr-only" for="jurisdiction-search">Search jurisdictions</label>
+      <input id="jurisdiction-search" class="search" type="search" placeholder="Search jurisdictions" aria-label="Search jurisdictions">
+      <div id="jurisdiction-list" class="jlist"></div>
+      <div id="detail">
+        <p class="panel-kicker">Laws and regulations</p>
+        <h2>Loading the map</h2>
+      </div>
+    </aside>
+  </div>
+  <p class="sources-note">Snapshot dated 30 November 2026. The page reads a checked data file. It is not a live feed and it is not legal advice. Every record links to an official text. How the file is updated, and how a live source could be plugged in later, is in the <a href="README.md">project note</a>.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
