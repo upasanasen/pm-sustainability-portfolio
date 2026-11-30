@@ -1,0 +1,32 @@
+name: ESG law candidates
+
+on:
+  schedule:
+    # Monday 06:00 UTC. The job proposes candidates. It does not publish them.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  eurlex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull EUR-Lex candidates
+        run: python3 scripts/fetch_eurlex_candidates.py
+      - name: Commit the review queue only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects/esg-law-map/data/incoming/eurlex-candidates.json
+          if git diff --cached --quiet; then
+            echo "No change in the candidate file."
+          else
+            git commit -m "Update unverified EUR-Lex candidates"
+            git push
+          fi

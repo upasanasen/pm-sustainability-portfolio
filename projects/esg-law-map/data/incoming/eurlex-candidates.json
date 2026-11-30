@@ -1,0 +1,378 @@
+{
+  "source": "EUR-Lex CELLAR SPARQL",
+  "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
+  "queriedFrom": "2026-01-01",
+  "checkedAt": "2026-11-30T18:44:06+00:00",
+  "terms": [
+    "sustainability",
+    "climate",
+    "deforestation",
+    "due diligence",
+    "carbon border",
+    "taxonomy",
+    "emission"
+  ],
+  "warning": "These rows are unreviewed search hits. The map does not read this file.",
+  "candidates": [
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026L2610",
+      "title": "Directive (EU) 2026/2610 of the European Parliament and of the Council of 25 November 2026 amending Directive 1999/62/EC as regards the variation of charges for heavy-duty vehicles based on their CO2 emissions and to clarify and simplify certain provisions (Text with EEA relevance)",
+      "date": "2026-11-25",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2610",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32025R1706R(02)",
+      "title": "Corrigendum to Commission Implementing Regulation (EU)\u00a02025/1706 of 25\u00a0July 2025 laying down rules, procedures and testing methodologies for the application of Regulation (EU)\u00a02024/1257 as regards exhaust and evaporative emission type-approval, in-vehicle battery durability, electric vehicle range at low temperature and electrified vehicle system power of vehicles of categories M1 and N1 and amending Implementing Regulation (EU)\u00a02020/683 (OJ\u00a0L, 2025/1706, 5.9.2025)",
+      "date": "2026-11-19",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1706R%2802%29",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R2467",
+      "title": "Commission Implementing Regulation (EU) 2026/2467 of 5\u00a0November 2026 on financial compensation for final consumers of fuels and on allowances surrendered for emissions not covered by Chapter IVa of Directive\u00a02003/87/EC of the European Parliament and of the Council",
+      "date": "2026-11-05",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2467",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026B05266",
+      "title": "Statement of revenue and expenditure for the 2026 financial year \u2013 European Climate, Infrastructure and Environment Executive Agency (CINEA) \u2013 amending budget No\u00a01",
+      "date": "2026-10-30",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026B05266",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1753R(01)",
+      "title": "Corrigendum to Commission Delegated Regulation (EU)\u00a02026/1753 of 13\u00a0July 2026 amending Regulation (EU)\u00a02018/858 of the European Parliament and of the Council as regards the environmental performance and emission requirements for in-vehicle battery durability, brake particle emissions, electric vehicle system power, electric vehicle range at low temperature of vehicles produced in unlimited series and special purpose vehicles, and updating the list of UN Regulations recognised as alternative in Part\u00a0II of Annex\u00a0II to Regulation (EU)\u00a02018/858. (OJ\u00a0L, 2026/1753, 24.9.2026)",
+      "date": "2026-10-14",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1753R%2801%29",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R2241",
+      "title": "Commission Implementing Regulation (EU) 2026/2241 of 8\u00a0October 2026 amending Implementing Regulation (EU)\u00a02024/2746 laying down rules for the application of Council Regulation (EC)\u00a0No\u00a01217/2009 setting up the Farm Sustainability Data Network and repealing Commission Implementing Regulation (EU)\u00a02015/220",
+      "date": "2026-10-08",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2241",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32023R2674R(01)",
+      "title": "Corrigendum to Regulation (EU) 2023/2674 of the European Parliament and of the Council of 22 November 2023 amending Council Regulation (EC) No 1217/2009 as regards conversion of the Farm Accountancy Data Network into a Farm Sustainability Data Network (OJ L, 2023/2674, 29.11.2023)",
+      "date": "2026-07-28",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32023R2674R%2801%29",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D1815",
+      "title": "Commission Implementing Decision (EU) 2026/1815 of 24\u00a0July 2026 on the publication of a list indicating certain CO2 emissions values per manufacturer as well as average specific CO2 emissions of all new heavy-duty vehicles registered in the Union pursuant to Regulation (EU)\u00a02019/1242 of the European Parliament and of the Council for the reporting period of the year 2024 (notified under document C(2026) 5108)",
+      "date": "2026-07-24",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1815",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1791",
+      "title": "Commission Regulation (EU) 2026/1791 of 23\u00a0July 2026 amending and correcting Regulation (EU)\u00a02017/1151 as regards emission type-approval procedures for light passenger and commercial vehicles for end dates of Euro 6 vehicles and certain specific technical requirements",
+      "date": "2026-07-23",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1791",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1787",
+      "title": "Commission Implementing Regulation (EU) 2026/1787 of 23\u00a0July 2026 laying down rules for the application of Regulation (EU)\u00a02019/1242 of the European Parliament and of the Council as regards the detailed procedure for collecting real-world data relating to CO2 emissions from heavy-duty vehicles",
+      "date": "2026-07-23",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1787",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D1862",
+      "title": "Commission Implementing Decision (EU) 2026/1862 of 23\u00a0July 2026 determining the uniform cross-sectoral correction factor for the adjustment of free allocations of emission allowances for the period 2026 to 2030 (notified under document C(2026) 5379)",
+      "date": "2026-07-23",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1862",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026H1835",
+      "title": "Commission Recommendation (EU) 2026/1835 of 20\u00a0July 2026 on the application of penalties provided for in Regulation (EU)\u00a02024/1787 of the European Parliament and of the Council on the reduction of methane emissions in the energy sector in relation to obligations of importers",
+      "date": "2026-07-20",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026H1835",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026H1834",
+      "title": "Commission Recommendation (EU) 2026/1834 of 20\u00a0July 2026 on optional model clauses developed pursuant to Regulation (EU)\u00a02024/1787 of the European Parliament and of the Council on the reduction of methane emissions in the energy sector and amending Regulation (EU)\u00a02019/942",
+      "date": "2026-07-20",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026H1834",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1762",
+      "title": "Commission Implementing Regulation (EU) 2026/1762 of 13\u00a0July 2026 laying down rules, procedures, testing methodologies and administrative requirements for the application of Regulation (EU)\u00a02024/1257 of the European Parliament and of the Council as regards brake particle emissions of motor vehicles of categories M1 and N1",
+      "date": "2026-07-13",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1762",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1753",
+      "title": "Commission Delegated Regulation (EU) 2026/1753 of 13\u00a0July 2026 amending Regulation (EU)\u00a02018/858 of the European Parliament and of the Council as regards the environmental performance and emission requirements for in-vehicle battery durability, brake particle emissions, electric vehicle system power, electric vehicle range at low temperature of vehicles produced in unlimited series and special purpose vehicles, and updating the list of UN Regulations recognised as alternative in Part\u00a0II of Annex\u00a0II to Regulation (EU)\u00a02018/858",
+      "date": "2026-07-13",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1753",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1565",
+      "title": "Commission Implementing Regulation (EU) 2026/1565 of 13\u00a0July 2026 amending Implementing Regulation (EU)\u00a02024/3084 as regards the submission of due diligence statements, simplified declarations for micro or small primary operators, contingency arrangements and other measures simplifying the use of the information system",
+      "date": "2026-07-13",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1565",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1554",
+      "title": "Commission Implementing Regulation (EU) 2026/1554 of 9\u00a0July 2026 laying down rules for the application of Regulation (EU)\u00a02024/1679 of the European Parliament and of the Council as regards the collection and submission to the Commission of urban mobility data per urban node in the fields of sustainability, safety and accessibility",
+      "date": "2026-07-09",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1554",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1563",
+      "title": "Commission Delegated Regulation (EU) 2026/1563 of 3\u00a0July 2026 amending Delegated Regulation (EU)\u00a02023/2772 as regards the simplification of certain sustainability reporting standards",
+      "date": "2026-07-03",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1563",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1560",
+      "title": "Commission Delegated Regulation (EU) 2026/1560 of 3\u00a0July 2026 supplementing Directive\u00a02013/34/EU of the European Parliament and of the Council by establishing sustainability reporting standards for voluntary use by undertakings protected by the value chain cap",
+      "date": "2026-07-03",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1560",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1412",
+      "title": "Commission Implementing Regulation (EU) 2026/1412 of 26\u00a0June 2026 determining revised benchmark values for free allocation of emission allowances for the period from 2026 to 2030 pursuant to Article\u00a010a(2) of Directive\u00a02003/87/EC of the European Parliament and of the Council",
+      "date": "2026-06-26",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1412",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32025R1706R(01)",
+      "title": "Corrigendum to Commission Implementing Regulation (EU)\u00a02025/1706 of 25\u00a0July 2025 laying down rules, procedures and testing methodologies for the application of Regulation (EU)\u00a02024/1257 as regards exhaust and evaporative emission type-approval of vehicles of categories M1 and N1 and amending Implementing Regulation (EU)\u00a02020/683 (OJ\u00a0L, 2025/1706, 5.9.2025)",
+      "date": "2026-06-25",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1706R%2801%29",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D1312",
+      "title": "Commission Decision (EU) 2026/1312 of 15\u00a0June 2026 concerning national implementation measures for the transitional free allocation of greenhouse gas emission allowances for the period 2026 to 2030 in accordance with Article\u00a011(3) of Directive\u00a02003/87/EC of the European Parliament and of the Council (notified under document C(2026) 3975)",
+      "date": "2026-06-15",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D1312",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1214",
+      "title": "Commission Delegated Regulation (EU) 2026/1214 of 9\u00a0June 2026 amending Regulation (EU)\u00a02024/1257 of the European Parliament and of the Council as regards conditions for testing compliance with brake particle emission limits",
+      "date": "2026-06-09",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1214",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1046",
+      "title": "Regulation (EU) 2026/1046 of the European Parliament and of the Council of 29 April 2026 amending Regulation (EU) 2019/1242 as regards the calculation of emission credits for heavy-duty vehicles for the reporting periods of the years 2025 to 2029 (Text with EEA relevance)",
+      "date": "2026-04-29",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1046",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1030",
+      "title": "Regulation (EU) 2026/1030 of the European Parliament and of the Council of 29 April 2026 on the greenhouse gas emissions accounting of transport services (Text with EEA relevance)",
+      "date": "2026-04-29",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1030",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026B1568",
+      "title": "Decision (EU, Euratom) 2026/1568 of the European Parliament of 29\u00a0April 2026 on discharge in respect of the implementation of the budget of the European Climate, Infrastructure and Environment Executive Agency for the financial year 2024",
+      "date": "2026-04-29",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026B1568",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0895",
+      "title": "Commission Implementing Decision (EU) 2026/895 of 24\u00a0April 2026 amending Implementing Decision (EU)\u00a02020/2126 as regards the setting out of the annual emission allocations for Member States for the period from 2026 to 2030",
+      "date": "2026-04-24",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0895",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R0787",
+      "title": "Commission Delegated Regulation (EU) 2026/787 of 8\u00a0April 2026 amending Delegated Regulation (EU)\u00a02023/2830 as regards rules on the timing, administration and other aspects of auctioning of greenhouse gas emission allowances",
+      "date": "2026-04-08",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0787",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0753",
+      "title": "Commission Implementing Decision (EU) 2026/753 of 31\u00a0March 2026 recognising that the report submitted by Latvia under Article\u00a031(2) of Directive (EU)\u00a02018/2001 of the European Parliament and of the Council contains accurate data for the purposes of measuring the greenhouse gas emissions associated with the cultivation of rapeseed in that Member State",
+      "date": "2026-03-31",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0753",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0770",
+      "title": "Commission Implementing Decision (EU) 2026/770 of 25\u00a0March 2026 on the request for registration, pursuant to Regulation (EU)\u00a02019/788 of the European Parliament and of the Council, of the European citizens\u2019 initiative entitled Fast, convenient, affordable, and above all climate-friendly transportation for all Europeans (notified under document C(2026) 2014)",
+      "date": "2026-03-25",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0770",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R1188",
+      "title": "Commission Delegated Regulation (EU) 2026/1188 of 23\u00a0March 2026 amending Annex\u00a0II to Regulation (EU)\u00a02018/858 of the European Parliament and of the Council as regards the environmental performance and emission requirements for vehicles produced in unlimited series and for special purpose vehicles, the automated valet parking for vehicles produced in unlimited series, the electric safety and advanced driver distraction warning requirements for vehicles produced in small series and special purpose vehicles and updating the list of alternative UN Regulations in Part\u00a0II of that Annex",
+      "date": "2026-03-23",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1188",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R0718",
+      "title": "Commission Implementing Regulation (EU) 2026/718 of 20\u00a0March 2026 laying down rules for the application of Regulation (EU)\u00a02024/1735 of the European Parliament and of the Council as regards minimum environmental sustainability requirements for public procurement procedures involving certain net-zero technologies",
+      "date": "2026-03-20",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0718",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R0667",
+      "title": "Regulation (EU) 2026/667 of the European Parliament and of the Council of 11 March 2026 amending Regulation (EU) 2021/1119 as regards the setting of a Union intermediate climate target for 2040",
+      "date": "2026-03-11",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0667",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026L0470",
+      "title": "Directive (EU) 2026/470 of the European Parliament and of the Council of 24 February 2026 amending Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760 as regards certain corporate sustainability reporting requirements and certain corporate sustainability due diligence requirements (Text with EEA relevance)",
+      "date": "2026-02-24",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L0470",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0406",
+      "title": "Commission Implementing Decision (EU) 2026/406 of 24\u00a0February 2026 recognising that the report submitted by the United Kingdom under Article\u00a031(3) of Directive (EU)\u00a02018/2001 of the European Parliament and of the Council contains accurate data for the purposes of measuring the greenhouse gas emissions associated with the cultivation of winter wheat, oilseed rape and sugar beet in that country",
+      "date": "2026-02-24",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0406",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026R0361",
+      "title": "Commission Regulation (EU) 2026/361 of 19\u00a0February 2026 amending Regulation (EU) No\u00a0582/2011 as regards the emissions type-approval of heavy-duty vehicles with on-board fuel and energy consumption monitoring devices",
+      "date": "2026-02-19",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0361",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0371",
+      "title": "Commission Implementing Decision (EU) 2026/371 of 19\u00a0February 2026 recognising that the report submitted by Spain under Article\u00a031(2) of Directive (EU)\u00a02018/2001 of the European Parliament and of the Council contains accurate data for the purposes of measuring the greenhouse gas emissions associated with the cultivation of wheat in that Member State",
+      "date": "2026-02-19",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0371",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0364",
+      "title": "Commission Implementing Decision (EU) 2026/364 of 19\u00a0February 2026 recognising that the report submitted by the Netherlands under Article\u00a031(2) of Directive (EU)\u00a02018/2001 of the European Parliament and of the Council contains accurate data for the purposes of measuring the greenhouse gas emissions associated with the cultivation of winter wheat, sugar beet, grain maize and winter rapeseed in that Member State",
+      "date": "2026-02-19",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0364",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026B00200",
+      "title": "Statement of revenue and expenditure for the 2026 financial year \u2013 European Climate, Infrastructure and Environment Executive Agency (CINEA)",
+      "date": "2026-01-30",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026B00200",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    },
+    {
+      "reviewStatus": "unverified",
+      "layer": "laws",
+      "celex": "32026D0053",
+      "title": "Commission Implementing Decision (EU) 2026/53 of 6\u00a0January 2026 recognising that the report submitted by Slovakia under Article\u00a031(2) of Directive (EU)\u00a02018/2001 of the European Parliament and of the Council contains accurate data for the purposes of measuring the greenhouse gas emissions associated with the cultivation of wheat and sorghum in that Member State",
+      "date": "2026-01-06",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D0053",
+      "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
+    }
+  ]
+}
