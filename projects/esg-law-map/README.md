@@ -4,7 +4,7 @@ An interactive world map of environmental and ESG laws for sustainability teams.
 
 ## What the page does
 
-- Thirteen jurisdictions: the European Union, the United States, the United Kingdom, India, China, Japan, Australia, Canada, Brazil, Germany, France, Singapore and South Africa.
+- Twenty-nine jurisdictions. The first set is the European Union, the United States, the United Kingdom, India, China, Japan, Australia, Canada, Brazil, Germany, France, Singapore and South Africa. A second set adds New Zealand, Switzerland, Norway, South Korea, Taiwan, Spain, Italy, Mexico, Chile, Colombia, Indonesia, Malaysia, Vietnam, the United Arab Emirates, Kenya and Nigeria.
 - A country, or the European Union control, opens a panel. Each record has a plain-language summary (what changed, who it affects, the key deadline), a date, a status, and a link to the official source.
 - Countries with an update on or after 1 January 2024 are drawn in dark green. European Union law highlights the member states.
 - A gold outline marks laws whose `updatedAt` is later than the last visit stored in `localStorage` (`esg-law-map:lastVisit`). The first visit on a browser flags nothing.
@@ -15,7 +15,9 @@ An interactive world map of environmental and ESG laws for sustainability teams.
 
 `data/laws.json` is a curated snapshot dated 30 November 2026. It is not a live feed. Names, dates and thresholds were taken from the official texts linked on each record. If a figure was not on that text, it was left out. The page is not legal advice. National transposition, and later amendments, can change who is actually in scope.
 
-Primary sources used for this edition:
+The second set uses the official statute pages linked on each new record, including legislation.govt.nz, Fedlex, Lovdata, the Korea Legislation Research Institute, Taiwan’s Ministry of Environment, the Spanish BOE, the Italian Official Gazette, Chile’s Library of Congress, Indonesia’s Audit Board, the Securities Commission Malaysia, Vietnam’s environmental ministry, the UAE legislation portal, and Kenya Law.
+
+Primary sources used for the first set:
 
 - EUR-Lex, for the CSRD, CSDDD, EU Deforestation Regulation and CBAM, including the 2025 and 2026 amending acts.
 - California Legislative Information, CARB and the Ninth Circuit opinion in *Chamber of Commerce v. Sanchez* (9 November 2026), for SB 253 and SB 261.

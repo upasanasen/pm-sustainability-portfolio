@@ -63,8 +63,8 @@ def main() -> int:
             fail(errors, f"layer {layer['id']} should be coming_soon until it has records")
 
     jurisdictions = {entry["id"]: entry for entry in data.get("jurisdictions", [])}
-    if not 10 <= len(jurisdictions) <= 15:
-        fail(errors, f"expected 10 to 15 jurisdictions, found {len(jurisdictions)}")
+    if len(jurisdictions) < 10:
+        fail(errors, f"expected at least 10 jurisdictions, found {len(jurisdictions)}")
     if "eu" not in jurisdictions:
         fail(errors, "missing the European Union jurisdiction")
 
