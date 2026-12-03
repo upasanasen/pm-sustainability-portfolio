@@ -6,9 +6,9 @@
 <meta name="description" content="GHG accounting of savanna, grassland and shrubland wildfires in South America using GFED4.1 dry-matter emissions (1997–2016).">
 <title>GHG Emissions due to Forest Fires | Upasana Sen</title>
 <style>
-:root{--ink:#14211d;--paper:#f7f5f0;--white:#fff;--line:#e0ddd4;--forest:#2c4a3e;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--forest);text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:16px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;font-size:.95rem}.brand{font-weight:600;letter-spacing:-.01em;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:920px;margin:0 auto;padding:40px clamp(18px,4vw,40px) 80px}.article h1{font:400 clamp(2.2rem,5vw,3.4rem)/1.1 var(--serif);letter-spacing:-.03em;color:var(--forest);margin:0 0 8px}.meta{color:#6b6b6b;font-size:.9rem;margin-bottom:2rem}.article h2{font:500 1.7rem/1.3 var(--serif);color:var(--forest);margin:2.8rem 0 1rem;padding-top:.6rem;border-top:1px solid var(--line)}.article h3{font-size:1.2rem;margin:1.8rem 0 .6rem;color:#333}.article p{margin:.8rem 0 1.2rem}.article ul{margin:1rem 0;padding-left:1.4rem}.article li{margin:.35rem 0}.code-block{background:#f4f1ea;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:1.2rem 0;font:13.5px/1.5 var(--mono);overflow-x:auto;white-space:pre}.note{font-size:.92rem;color:#555;background:#faf8f3;border-left:3px solid var(--forest);padding:12px 16px;margin:1.4rem 0}.site-footer{border-top:1px solid var(--line);padding:20px clamp(18px,4vw,48px);font-size:.85rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:640px){body{font-size:16px}.article{padding-top:28px}}
+:root{--ink:#1f1f1f;--paper:#ffffff;--muted:#6b6b6b;--line:#e6e6e6;--forest:#2c4a3e;--code-bg:#f6f6f6;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:#1a73e8;text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;font-size:.92rem}.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,32px) 72px}.article h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 6px}.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.2rem}.article h2{font:500 1.55rem/1.3 var(--serif);margin:2.6rem 0 .9rem;padding-top:.4rem;border-top:1px solid var(--line)}.article p{margin:.75rem 0 1.1rem}.article ul{margin:1rem 0;padding-left:1.3rem}.article li{margin:.3rem 0}.code-block{background:var(--code-bg);border:1px solid #eee;border-radius:4px;padding:12px 14px;margin:1.1rem 0;font:13.2px/1.55 var(--mono);overflow-x:auto;white-space:pre;color:#333}.output{background:#fafafa;border-left:3px solid #ddd;padding:8px 12px;margin:.4rem 0 1.2rem;font:13px/1.5 var(--mono);color:#444}.note{font-size:.92rem;color:#555;background:#f9f9f9;border-left:3px solid var(--forest);padding:10px 14px;margin:1.3rem 0}.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){body{font-size:15.5px}.article{padding-top:24px}}
 </style>
 </head>
 <body>
@@ -18,13 +18,13 @@
 </header>
 <article>
   <h1>GHG Emissions due to Forest Fires</h1>
-  <div class="meta">Upasana Sen · Nov 7, 2022</div>
+  <div class="meta">Upasana Sen<br>Nov 7, 2022</div>
 
   <h2>Introduction</h2>
   <p>With accelerating climate change, news of wild fires have become very common. In this project we wanted to investigate the change in greenhouse gas emissions due to wild fire over last decade. We narrowed the scope of the project to look at the Savanna, grassland, and shrubland fires from South America. We employed GHG accounting here.</p>
 
   <h2>Exploratory Data Analysis</h2>
-  <p>The global wild fire emissions data was obtained from <a href="https://www.globalfiredata.org/" target="_blank" rel="noopener">Global Fire Emissions Database</a> version 4.1. For this project we used the dry matter emissions data over a period from 1997 to 2016. Here is a quick exploration of the DM emissions data:</p>
+  <p>The global wild fire emissions data was obtained from <a href="https://www.globalfiredata.org/" target="_blank" rel="noopener">Global Fire Emissions Data</a> version 4.1. For this project we used the dry matter emissions data over a period from 1997 to 2016. Here is a quick exploration of the DM emissions data:</p>
 
   <div class="code-block">import numpy as np
 import h5py
@@ -33,6 +33,17 @@ import matplotlib.pyplot as plt
 import calendar
 import pandas as pd
 from matplotlib import colors, cm</div>
+
+  <div class="code-block">directory = '/Users/upasanasen/Downloads/GFED4/www.geo.vu.nl/~gwerf/GFED/GFED4'</div>
+
+  <p>Let’s look at data for year 2010.</p>
+  <div class="code-block">year = 2010
+f = h5py.File(directory + f'/GFED4.1s_{year}.hdf5', 'r')</div>
+
+  <p>Looking at February 2010 emissions data.</p>
+  <div class="code-block">DM_emissions = f['/emissions/02/DM'][:]
+plt.imshow(DM_emissions, cmap=cm.rainbow, norm=colors.LogNorm())
+plt.show()</div>
 
   <p>A spatial resolution of 0.25 degrees is available in the data.</p>
   <p>The DM emissions data is separated into 6 sources:</p>
@@ -44,23 +55,67 @@ from matplotlib import colors, cm</div>
     <li>PEAT (Peat fires)</li>
     <li>AGRI (Agricultural waste burning)</li>
   </ul>
+
   <p>Here we select the forest fires from Savanna, grassland, and shrubland fires.</p>
+  <div class="code-block">contribution_SAVA = f['/emissions/02/partitioning/DM_SAVA'][:]
+plt.imshow(contribution_SAVA, cmap=cm.rainbow, norm=colors.LogNorm())
+plt.show()</div>
+
+  <div class="code-block">basis_regions = f['/ancill/basis_regions'][:]
+plt.imshow(basis_regions, cmap=cm.rainbow, norm=colors.LogNorm())
+plt.show()</div>
+
+  <p>Only selecting the region covering South America.</p>
+  <div class="code-block">south_america_mask = (basis_regions==4) | (basis_regions==5)
+plt.imshow(south_america_mask.astype(int))
+plt.show()</div>
+
+  <div class="code-block">grid_area = f['/ancill/grid_cell_area'][:]
+plt.imshow(grid_area, cmap=cm.rainbow, norm=colors.LogNorm())
+plt.show()</div>
 
   <h2>Extracting Dry Matter Data for Savannah in South America</h2>
   <p>Here we extract the dry matter emissions data for Savanna, grassland, and shrubland fires for the continent of South America over the period from 1997 through 2016.</p>
 
-  <div class="code-block">DM_SAVA_South_America = np.sum(grid_area * south_america_mask * DM_emissions * contribution_SAVA)</div>
+  <div class="code-block">DM_SAVA_South_America = np.sum(grid_area * south_america_mask * DM_emissions * contribution_SAVA)
+DM_SAVA_South_America</div>
+  <div class="output">13959010000.0</div>
 
-  <p>We aggregate the DM emissions for the entire continent for our GHG accounting. Monthly and yearly totals were exported to Excel for the final accounting step.</p>
+  <p>We aggregate the DM emissions for the entire continent for our GHG accounting.</p>
+
+  <div class="code-block">### creating for all years from 1997-2016
+
+start_year = 1997
+end_year = 2016
+
+DM_SAVA_South_America = []
+for year in range(start_year, end_year+1):
+    DM_SAVA_South_America.append([])
+    f = h5py.File(directory + f'/GFED4.1s_{year}.hdf5', 'r')
+    basis_regions = f['/ancill/basis_regions'][:]
+    south_america_mask = (basis_regions==4) | (basis_regions==5)
+    grid_area = f['/ancill/grid_cell_area'][:]
+    for month in range(1, 13):
+        month = f"0{month}"[-2:]
+        DM_emissions = f[f'/emissions/{month}/DM'][:]
+        contribution_SAVA = f[f'/emissions/{month}/partitioning/DM_SAVA'][:]
+        DM_SAVA_South_America[-1].append(
+            np.sum(grid_area * south_america_mask * DM_emissions * contribution_SAVA)
+        )
+DM_SAVA_South_America = np.array(DM_SAVA_South_America)</div>
+
+  <p>We convert the above extracted DM emissions data into MS Excel format so that we could do the GHG accounting in MS Excel.</p>
+  <div class="code-block">DM_SAVA_South_America_df.to_excel('DM_SAVA_South_America_df.xlsx')</div>
 
   <div class="note">
-    Emission factors used for SAVA fires (g/kg DM): CO₂ 1686, CH₄ 1.94, N₂O 0.2. GWP values: CO₂ = 1, CH₄ = 25, N₂O = 298. Fluorinated gases were set to zero.
+    Emission factors used for SAVA fires (g/kg DM): CO₂ 1686, CH₄ 1.94, N₂O 0.2.<br>
+    GWP values: CO₂ = 1, CH₄ = 25, N₂O = 298. Fluorinated gases were set to zero.
   </div>
 
   <h2>GHG Accounting</h2>
-  <p>The GHG accounting for yearly and monthly Savannah wild fire emissions was performed in Excel from the extracted dry-matter table. The resulting time series covers 1997–2016.</p>
+  <p>The GHG accounting for yearly and monthly Savannah wild fire emissions (done in Excel) covers the full 1997–2016 period. The original page also contains the intermediate data tables, emission-factor extraction code, and the final time-series plots.</p>
 
-  <p>The full exploratory analysis (including intermediate tables, original plots, and complete code) is available on the original project page:</p>
+  <p><strong>Full original notebook (with all plots, tables, and complete code):</strong></p>
   <p><a href="https://upasanasen.github.io/project/ghg_wildfire/" target="_blank" rel="noopener">View the original detailed project page →</a></p>
 
   <h2>Tools used</h2>
