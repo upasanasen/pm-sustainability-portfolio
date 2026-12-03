@@ -7,7 +7,7 @@
 <title>GHG Emissions due to Forest Fires | Upasana Sen</title>
 <style>
 :root{--ink:#1f1f1f;--paper:#ffffff;--muted:#6b6b6b;--line:#e6e6e6;--forest:#2c4a3e;--code-bg:#f6f6f6;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:#1a73e8;text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;font-size:.92rem}.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,32px) 72px}.article h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 6px}.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.2rem}.article h2{font:500 1.55rem/1.3 var(--serif);margin:2.6rem 0 .9rem;padding-top:.4rem;border-top:1px solid var(--line)}.article p{margin:.75rem 0 1.1rem}.article ul{margin:1rem 0;padding-left:1.3rem}.article li{margin:.3rem 0}.code-block{background:var(--code-bg);border:1px solid #eee;border-radius:4px;padding:12px 14px;margin:1.1rem 0;font:13.2px/1.55 var(--mono);overflow-x:auto;white-space:pre;color:#333}.output{background:#fafafa;border-left:3px solid #ddd;padding:8px 12px;margin:.4rem 0 1.2rem;font:13px/1.5 var(--mono);color:#444}.note{font-size:.92rem;color:#555;background:#f9f9f9;border-left:3px solid var(--forest);padding:10px 14px;margin:1.3rem 0}.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:#1a73e8;text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;font-size:.92rem}.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,32px) 72px}.article h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 6px}.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.2rem}.article h2{font:500 1.55rem/1.3 var(--serif);margin:2.6rem 0 .9rem;padding-top:.4rem;border-top:1px solid var(--line)}.article p{margin:.75rem 0 1.1rem}.article ul{margin:1rem 0;padding-left:1.3rem}.article li{margin:.3rem 0}.code-block{background:var(--code-bg);border:1px solid #eee;border-radius:4px;padding:12px 14px;margin:1.1rem 0;font:13.2px/1.55 var(--mono);overflow-x:auto;white-space:pre;color:#333}.output{background:#fafafa;border-left:3px solid #ddd;padding:8px 12px;margin:.4rem 0 1.2rem;font:13px/1.5 var(--mono);color:#444}.figure{margin:1.4rem auto;text-align:center}.figure img{max-width:100%;height:auto;border:1px solid #eee;border-radius:4px}.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){body{font-size:15.5px}.article{padding-top:24px}}
 </style>
 </head>
@@ -44,6 +44,7 @@ f = h5py.File(directory + f'/GFED4.1s_{year}.hdf5', 'r')</div>
   <div class="code-block">DM_emissions = f['/emissions/02/DM'][:]
 plt.imshow(DM_emissions, cmap=cm.rainbow, norm=colors.LogNorm())
 plt.show()</div>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/index_12_0.png" alt="February 2010 DM emissions"></figure>
 
   <p>A spatial resolution of 0.25 degrees is available in the data.</p>
   <p>The DM emissions data is separated into 6 sources:</p>
@@ -60,19 +61,23 @@ plt.show()</div>
   <div class="code-block">contribution_SAVA = f['/emissions/02/partitioning/DM_SAVA'][:]
 plt.imshow(contribution_SAVA, cmap=cm.rainbow, norm=colors.LogNorm())
 plt.show()</div>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/index_16_0.png" alt="SAVA contribution February 2010"></figure>
 
   <div class="code-block">basis_regions = f['/ancill/basis_regions'][:]
 plt.imshow(basis_regions, cmap=cm.rainbow, norm=colors.LogNorm())
 plt.show()</div>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/index_18_0.png" alt="Basis regions"></figure>
 
   <p>Only selecting the region covering South America.</p>
   <div class="code-block">south_america_mask = (basis_regions==4) | (basis_regions==5)
 plt.imshow(south_america_mask.astype(int))
 plt.show()</div>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/index_20_0.png" alt="South America mask"></figure>
 
   <div class="code-block">grid_area = f['/ancill/grid_cell_area'][:]
 plt.imshow(grid_area, cmap=cm.rainbow, norm=colors.LogNorm())
 plt.show()</div>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/index_22_0.png" alt="Grid cell area"></figure>
 
   <h2>Extracting Dry Matter Data for Savannah in South America</h2>
   <p>Here we extract the dry matter emissions data for Savanna, grassland, and shrubland fires for the continent of South America over the period from 1997 through 2016.</p>
@@ -107,15 +112,19 @@ DM_SAVA_South_America = np.array(DM_SAVA_South_America)</div>
   <p>We convert the above extracted DM emissions data into MS Excel format so that we could do the GHG accounting in MS Excel.</p>
   <div class="code-block">DM_SAVA_South_America_df.to_excel('DM_SAVA_South_America_df.xlsx')</div>
 
-  <div class="note">
-    Emission factors used for SAVA fires (g/kg DM): CO₂ 1686, CH₄ 1.94, N₂O 0.2.<br>
-    GWP values: CO₂ = 1, CH₄ = 25, N₂O = 298. Fluorinated gases were set to zero.
-  </div>
-
   <h2>GHG Accounting</h2>
-  <p>The GHG accounting for yearly and monthly Savannah wild fire emissions (done in Excel) covers the full 1997–2016 period. The original page also contains the intermediate data tables, emission-factor extraction code, and the final time-series plots.</p>
+  <p>The GHG accounting for yearly Savannah wild fire emissions (done in Excel) is below:</p>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/excelfile1.png" alt="Yearly GHG accounting"></figure>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/excelfile2.png" alt="Yearly GHG accounting continued"></figure>
 
-  <p><strong>Full original notebook (with all plots, tables, and complete code):</strong></p>
+  <p>The GHG accounting for monthly Savannah wild fire emissions (done in Excel) is below:</p>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/excelfile3.png" alt="Monthly GHG accounting"></figure>
+  <figure class="figure"><img src="https://raw.githubusercontent.com/upasanasen/upasanasen.github.io/main/project/ghg_wildfire/excelfile4.png" alt="Monthly GHG accounting continued"></figure>
+
+  <h3>GHG Emission over Time</h3>
+  <p>We look at the greenhouse gas emissions for Savannah wild fire DM over the period 1997 to 2016.</p>
+
+  <p>The original project page (with full interactive notebook styling) remains available here:</p>
   <p><a href="https://upasanasen.github.io/project/ghg_wildfire/" target="_blank" rel="noopener">View the original detailed project page →</a></p>
 
   <h2>Tools used</h2>
