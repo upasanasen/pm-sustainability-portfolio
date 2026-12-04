@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tier 1 agricultural greenhouse gas inventory for India and Spain, 2001 to 2023, computed from activity data and IPCC factors and checked against FAOSTAT and both national inventories.">
+<title>Agriculture GHG Inventory, India and Spain | Upasana Sen</title>
+<style>
+:root{--ink:#1f1f1f;--paper:#ffffff;--muted:#6b6b6b;--line:#e6e6e6;--forest:#2c4a3e;--code-bg:#f6f6f6;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:#1a73e8;text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;font-size:.92rem}.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,32px) 72px}.article h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 6px}.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.2rem}.article h2{font:500 1.55rem/1.3 var(--serif);margin:2.6rem 0 .9rem;padding-top:.4rem;border-top:1px solid var(--line)}.article p{margin:.75rem 0 1.1rem}.article ul{margin:1rem 0;padding-left:1.3rem}.article li{margin:.3rem 0}.code-block{background:var(--code-bg);border:1px solid #eee;border-radius:4px;padding:12px 14px;margin:1.1rem 0;font:13.2px/1.55 var(--mono);overflow-x:auto;white-space:pre;color:#333}.output{background:#fafafa;border-left:3px solid #ddd;padding:8px 12px;margin:.4rem 0 1.2rem;font:13px/1.5 var(--mono);color:#444}.figure{margin:1.4rem auto;text-align:center}.figure img{max-width:100%;height:auto;border:1px solid #eee;border-radius:4px}.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){body{font-size:15.5px}.article{padding-top:24px}}
+table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:#333}.table-wrap{overflow-x:auto}.key{background:#f4f6f3;border-left:3px solid var(--forest);padding:12px 16px;margin:1.2rem 0}.btn{display:inline-block;background:#1a2e28;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.9rem;margin:.3rem .5rem .3rem 0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/pm-sustainability-portfolio/">Upasana Sen</a>
+  <a class="back" href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</header>
+<article class="article">
+  <h1>Agriculture GHG Inventory, India and Spain</h1>
+  <div class="meta">Upasana Sen<br>Dec 4, 2026</div>
+
+  <h2>Introduction</h2>
+  <p>I built a farm-gate greenhouse gas inventory for two very different farm systems: India and Spain, from 2001 to 2023. I set myself one rule. I do not download finished emission figures and present them. I compute emissions from activity data and IPCC default factors, and I use published figures only as a check.</p>
+  <p>The accounting follows the same logic as my <a href="/pm-sustainability-portfolio/projects/ghg-wildfire/">forest fire emissions project</a>: activity data, multiplied by emission factors, summed into an inventory by gas.</p>
+  <div class="key"><strong>Result.</strong> In 2020 my Tier 1 inventory gives 713 MtCO2e for India and 43 MtCO2e for Spain. It matches FAOSTAT exactly for enteric fermentation and synthetic fertiliser. It is 45% above India's own inventory and 24% above Spain's, because national inventories replace regional defaults with country-specific factors.</div>
+  <p><a class="btn" href="https://github.com/upasanasen/agriculture-ghg-inventory-india-spain" target="_blank" rel="noopener">View code and data</a><a class="btn" href="https://github.com/upasanasen/agriculture-ghg-inventory-india-spain/raw/main/workbook/agriculture_ghg_inventory_2020.xlsx">Download the Excel workbook</a></p>
+
+  <h2>Data</h2>
+  <ul>
+    <li>Activity data: FAOSTAT livestock numbers by species, crop area and production, nitrogen fertiliser use and agricultural land.</li>
+    <li>Emission factors: IPCC 2006 Guidelines, Volume 4. For rice, the IPCC 2019 Refinement.</li>
+    <li>Checks: FAOSTAT Emissions Totals, India's Fourth Biennial Update Report, and Spain's 2026 national inventory document.</li>
+  </ul>
+  <p>Every factor sits in a table next to its IPCC table number, so each one can be traced.</p>
+
+  <h2>GHG Accounting</h2>
+  <p>I account for eight sources: enteric fermentation, manure management, rice cultivation, synthetic fertilisers, manure applied to soils, manure left on pasture, crop residues and residue burning. I report methane and nitrous oxide separately first, then CO2-equivalent with the IPCC AR5 values.</p>
+  <div class="code-block">x["enteric_ch4_t"]  = x["head"] * x.enteric_ef / 1000
+x["nex_kg_head"]    = x.nex_rate * x.mass_kg / 1000 * 365
+f["fert_direct_n2o_t"] = f.n_t * EF1 * 44 / 28
+a["rice_ch4_t"]     = a.area_ha * a.ef_kg_ha_day * a.days / 1000</div>
+  <figure class="figure"><img src="01_source_mix_2020.png" alt="Source mix of farm-gate emissions in 2020, India and Spain"></figure>
+  <div class="table-wrap"><table>
+    <tr><th>2020</th><th>India</th><th>Spain</th></tr>
+    <tr><td>Methane (kt CH4)</td><td>18,653</td><td>1,001</td></tr>
+    <tr><td>Nitrous oxide (kt N2O)</td><td>721</td><td>57</td></tr>
+    <tr><td>Total (MtCO2e)</td><td>713.3</td><td>43.1</td></tr>
+    <tr><td>Per hectare of agricultural land (tCO2e)</td><td>4.00</td><td>1.65</td></tr>
+    <tr><td>Change in total, 2001 to 2023</td><td>+26.7%</td><td>-7.9%</td></tr>
+  </table></div>
+  <p>Enteric fermentation leads in both countries. After that the two diverge. India's emissions come from fertiliser and rice. Spain's come from manure management, which is 28% of its total against 5% in India.</p>
+  <figure class="figure"><img src="02_trend_indexed.png" alt="Farm-gate emissions indexed to 2001"></figure>
+
+  <h2>Check One: FAOSTAT</h2>
+  <p>FAOSTAT publishes its own Tier 1 estimates. I compared source by source and gas by gas for every year.</p>
+  <figure class="figure"><img src="03_agreement_with_faostat.png" alt="Ratio of my estimate to FAOSTAT by source"></figure>
+  <p>Enteric fermentation and synthetic fertiliser agree exactly. Manure methane, manure N2O, crop residues and burning agree within about 7%. Three sources differ more, and each has a known difference in method. For rice, FAOSTAT uses the 1996 IPCC factors and I use the 2019 Refinement. For manure on soils and pasture, FAOSTAT takes system shares for small animals from the 1996 Guidelines, where I state my own assumption.</p>
+
+  <h2>Check Two: National Inventories</h2>
+  <p>India's report uses older global warming potentials, so I compared in kilotonnes of each gas and then converted both sides with the same values.</p>
+  <figure class="figure"><img src="04_against_national_inventories_2020.png" alt="My Tier 1 inventory against each national inventory, 2020"></figure>
+  <ul>
+    <li>India applies a country-specific soil factor of 0.55% of nitrogen applied. The IPCC default is 1%.</li>
+    <li>India's enteric methane is 26% below what the IPCC regional defaults give.</li>
+    <li>Spain's enteric methane is within 3% of mine. Its soil N2O is about half of mine.</li>
+  </ul>
+  <p>These gaps are the result, not a fault. They show how much a default-factor inventory can overstate a country that has measured its own factors.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Tier 1 uses regional default factors.</li>
+    <li>Land-use change, on-farm energy, liming, urea and emissions beyond the farm gate are out of scope.</li>
+    <li>For sheep, goats, equines and poultry the IPCC gives no default manure system shares. I state my assumptions in the repository.</li>
+    <li>Many recent FAOSTAT livestock figures are estimates.</li>
+  </ul>
+
+  <h2>Tools used</h2>
+  <p>Python (pandas, NumPy, matplotlib) for the inventory, checks and charts; Microsoft Excel for an auditable 2020 workbook with one sheet per source and live formulas.</p>
+</article>
+<footer class="site-footer">
+  <span>Upasana Sen &middot; Sustainability portfolio</span>
+  <a href="/pm-sustainability-portfolio/">Back to portfolio</a>
+</footer>
+</body>
+</html>
