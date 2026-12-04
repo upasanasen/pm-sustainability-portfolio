@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Scope 2 electricity emissions of Dubai's residential and commercial building stock, 2017 to 2025, with an LMDI split between demand growth and a cleaner grid.">
+<title>Dubai Real Estate Operational GHG Inventory | Upasana Sen</title>
+<style>
+:root{--ink:#1f1f1f;--paper:#ffffff;--muted:#6b6b6b;--line:#e6e6e6;--forest:#2c4a3e;--code-bg:#f6f6f6;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:#1a73e8;text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;font-size:.92rem}.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,32px) 72px}.article h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 6px}.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.2rem}.article h2{font:500 1.55rem/1.3 var(--serif);margin:2.6rem 0 .9rem;padding-top:.4rem;border-top:1px solid var(--line)}.article p{margin:.75rem 0 1.1rem}.article ul{margin:1rem 0;padding-left:1.3rem}.article li{margin:.3rem 0}.code-block{background:var(--code-bg);border:1px solid #eee;border-radius:4px;padding:12px 14px;margin:1.1rem 0;font:13.2px/1.55 var(--mono);overflow-x:auto;white-space:pre;color:#333}.output{background:#fafafa;border-left:3px solid #ddd;padding:8px 12px;margin:.4rem 0 1.2rem;font:13px/1.5 var(--mono);color:#444}.figure{margin:1.4rem auto;text-align:center}.figure img{max-width:100%;height:auto;border:1px solid #eee;border-radius:4px}.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){body{font-size:15.5px}.article{padding-top:24px}}
+table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:#333}.table-wrap{overflow-x:auto}.key{background:#f4f6f3;border-left:3px solid var(--forest);padding:12px 16px;margin:1.2rem 0}.btn{display:inline-block;background:#1a2e28;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.9rem;margin:.3rem .5rem .3rem 0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/pm-sustainability-portfolio/">Upasana Sen</a>
+  <a class="back" href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</header>
+<article class="article">
+  <h1>Dubai Real Estate Operational GHG Inventory</h1>
+  <div class="meta">Upasana Sen<br>Dec 4, 2026</div>
+
+  <h2>Introduction</h2>
+  <p>Dubai keeps adding buildings, and its grid keeps adding solar. I wanted to know which of the two is winning. In this project I account for the Scope 2 electricity emissions of Dubai's residential and commercial building stock from 2017 to 2025, and I split the change into demand growth and a cleaner grid.</p>
+  <p>The accounting follows the same logic as my <a href="/pm-sustainability-portfolio/projects/ghg-wildfire/">forest fire emissions project</a>: activity data, multiplied by an emission factor, summed into an inventory.</p>
+  <div class="key"><strong>Result.</strong> Emissions rose from 14.56 to 18.90 MtCO2e, an increase of 29.8%. Demand growth added 6.37 MtCO2e. The cleaner grid took back 2.04 MtCO2e, about a third of that.</div>
+  <p><a class="btn" href="https://github.com/upasanasen/dubai-real-estate-ghg-inventory" target="_blank" rel="noopener">View code and data</a><a class="btn" href="https://github.com/upasanasen/dubai-real-estate-ghg-inventory/raw/main/workbook/dubai_ghg_inventory.xlsx">Download the Excel workbook</a></p>
+
+  <h2>Data</h2>
+  <p>All inputs come from the Dubai Electricity and Water Authority (DEWA). No open building-level consumption data exists for Dubai, so this is a sector-level inventory.</p>
+  <ul>
+    <li>Electricity consumption and number of customers by category: DEWA Annual Statistics booklets, 2017 to 2025.</li>
+    <li>Grid emission factor by year: DEWA Sustainability Report 2021, DEWA Integrated Report 2024, and DEWA's web page on emissions.</li>
+  </ul>
+  <p>DEWA prints the category figures as labels on a pie chart, not in a table. I read each figure from the page and recorded the page number. Then I checked my reading against DEWA's own totals:</p>
+  <ul>
+    <li>My four customer categories add up to DEWA's printed customer total in all nine years.</li>
+    <li>My five consumption categories add up to 97% to 98% of DEWA's total energy requirement. The rest is not labelled in the booklets.</li>
+  </ul>
+
+  <h2>The Grid Emission Factor</h2>
+  <p>The factor is not one number. I use the value DEWA published for each year, and I never carry one year's factor across the series.</p>
+  <figure class="figure"><img src="02_grid_emission_factor.png" alt="DEWA grid emission factor for electricity, 2017 to 2025"></figure>
+  <p>DEWA has published two different values for 2021: 0.4010 in its Sustainability Report 2021 and 0.4293 in its Integrated Report 2024. DEWA does not explain the change. I use the later value and run both. The gap is 1.11 MtCO2e for that year.</p>
+  <p>DEWA also publishes a combined electricity and water factor. It is higher. I use the electricity series, because the combined one would overstate Scope 2.</p>
+
+  <h2>GHG Accounting</h2>
+  <p>Emissions are consumption multiplied by the grid factor of the same year.</p>
+  <div class="code-block">df["consumption_mwh"] = df["consumption_gwh"] * 1000
+df["emissions_tco2e"] = df["consumption_mwh"] * df["ef_primary_tco2e_per_mwh"]
+df["mwh_per_customer"] = df["consumption_mwh"] / df["customers"]</div>
+  <figure class="figure"><img src="01_emissions_by_category.png" alt="Scope 2 emissions by category, 2017 to 2025"></figure>
+  <div class="table-wrap"><table>
+    <tr><th>Year</th><th>Residential (MtCO2e)</th><th>Commercial (MtCO2e)</th><th>Total (MtCO2e)</th></tr>
+    <tr><td>2017</td><td>5.54</td><td>9.02</td><td>14.56</td></tr>
+    <tr><td>2018</td><td>5.55</td><td>9.08</td><td>14.63</td></tr>
+    <tr><td>2019</td><td>5.49</td><td>9.28</td><td>14.78</td></tr>
+    <tr><td>2020</td><td>5.65</td><td>8.55</td><td>14.20</td></tr>
+    <tr><td>2021</td><td>6.38</td><td>10.39</td><td>16.77</td></tr>
+    <tr><td>2022</td><td>6.33</td><td>10.36</td><td>16.70</td></tr>
+    <tr><td>2023</td><td>6.65</td><td>10.89</td><td>17.54</td></tr>
+    <tr><td>2024</td><td>7.25</td><td>11.67</td><td>18.91</td></tr>
+    <tr><td>2025</td><td>7.38</td><td>11.52</td><td>18.90</td></tr>
+  </table></div>
+  <p>Commercial customers are about 20% of accounts but 61% of these emissions in 2025.</p>
+
+  <h2>Demand Growth versus a Cleaner Grid</h2>
+  <p>For each category, emissions equal customers, times electricity per customer, times the grid factor. I split the 2017 to 2025 change into these three effects with the additive LMDI method (Ang, 2005). The effects add up to the total change with no residual.</p>
+  <div class="code-block">L = (e1 - e0) / (np.log(e1) - np.log(e0))
+stock     = L * np.log(customers_1 / customers_0)
+intensity = L * np.log(mwh_per_customer_1 / mwh_per_customer_0)
+grid      = L * np.log(factor_1 / factor_0)</div>
+  <figure class="figure"><img src="03_decomposition_2017_2025.png" alt="LMDI decomposition of the change in emissions, 2017 to 2025"></figure>
+  <div class="table-wrap"><table>
+    <tr><th>Effect</th><th>Residential (MtCO2e)</th><th>Commercial (MtCO2e)</th><th>Total (MtCO2e)</th></tr>
+    <tr><td>More customers</td><td>+3.37</td><td>+2.46</td><td>+5.82</td></tr>
+    <tr><td>Electricity per customer</td><td>-0.74</td><td>+1.29</td><td>+0.55</td></tr>
+    <tr><td>Cleaner grid</td><td>-0.79</td><td>-1.25</td><td>-2.04</td></tr>
+    <tr><td>Net change</td><td>+1.84</td><td>+2.50</td><td>+4.33</td></tr>
+  </table></div>
+  <p>The two categories moved in opposite directions. Residential use per account fell 10.9%. Commercial use per account rose 13.5%.</p>
+  <figure class="figure"><img src="04_use_per_customer_index.png" alt="Electricity use per customer, indexed to 2017"></figure>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Sector level only. This cannot assess a single building, developer or district.</li>
+    <li>DEWA does not define its commercial category. It may include activity that is not real estate.</li>
+    <li>I could not find which category district cooling plants fall in.</li>
+    <li>A customer is a DEWA account, not a building.</li>
+    <li>DEWA publishes its factor in CO2-equivalent only, so I cannot report CO2, CH4 and N2O separately.</li>
+    <li>Operational electricity only. Embodied carbon, refrigerants, on-site fuel and water are out of scope.</li>
+  </ul>
+
+  <h2>Tools used</h2>
+  <p>Python (pandas, NumPy, matplotlib) for the inventory, decomposition and charts; Microsoft Excel for an auditable copy of the accounting with live formulas. Method references: GHG Protocol Scope 2 Guidance; Ang, B.W. (2005), Energy Policy 33(7).</p>
+</article>
+<footer class="site-footer">
+  <span>Upasana Sen &middot; Sustainability portfolio</span>
+  <a href="/pm-sustainability-portfolio/">Back to portfolio</a>
+</footer>
+</body>
+</html>
