@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replication of a published district-level rice yield prediction study for India, with a district-mean benchmark and an unseen-district test.">
+<title>India District Rice Yield Replication | Upasana Sen</title>
+<style>
+:root{--ink:#1f1f1f;--paper:#ffffff;--muted:#6b6b6b;--line:#e6e6e6;--forest:#2c4a3e;--code-bg:#f6f6f6;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:#1a73e8;text-underline-offset:3px}.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;font-size:.92rem}.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}.article{max-width:860px;margin:0 auto;padding:36px clamp(16px,4vw,32px) 72px}.article h1{font:400 clamp(2.1rem,5.2vw,3.2rem)/1.08 var(--serif);letter-spacing:-.025em;margin:0 0 6px}.meta{color:var(--muted);font-size:.9rem;margin-bottom:2.2rem}.article h2{font:500 1.55rem/1.3 var(--serif);margin:2.6rem 0 .9rem;padding-top:.4rem;border-top:1px solid var(--line)}.article p{margin:.75rem 0 1.1rem}.article ul{margin:1rem 0;padding-left:1.3rem}.article li{margin:.3rem 0}.code-block{background:var(--code-bg);border:1px solid #eee;border-radius:4px;padding:12px 14px;margin:1.1rem 0;font:13.2px/1.55 var(--mono);overflow-x:auto;white-space:pre;color:#333}.output{background:#fafafa;border-left:3px solid #ddd;padding:8px 12px;margin:.4rem 0 1.2rem;font:13px/1.5 var(--mono);color:#444}.figure{margin:1.4rem auto;text-align:center}.figure img{max-width:100%;height:auto;border:1px solid #eee;border-radius:4px}.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){body{font-size:15.5px}.article{padding-top:24px}}
+table{border-collapse:collapse;width:100%;margin:1.1rem 0;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:right}th:first-child,td:first-child{text-align:left}th{font-weight:600;color:#333}.table-wrap{overflow-x:auto}.key{background:#f4f6f3;border-left:3px solid var(--forest);padding:12px 16px;margin:1.2rem 0}.btn{display:inline-block;background:#1a2e28;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.9rem;margin:.3rem .5rem .3rem 0}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/pm-sustainability-portfolio/">Upasana Sen</a>
+  <a class="back" href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</header>
+<article class="article">
+  <h1>India District Rice Yield Replication</h1>
+  <div class="meta">Upasana Sen<br>Dec 4, 2026</div>
+
+  <h2>Introduction</h2>
+  <p>Can a machine learning model predict rice yield for every district in India from climate and satellite data? A 2024 study by De Clercq and Mahdi in Agricultural Systems reports that it can, with an R&sup2; of up to 0.82. The paper says its code is public but gives no link, and I could not find it. So I rebuilt the study from its written method.</p>
+  <p>I asked two questions. How much of the prediction is climate signal? And does the model transfer to districts it has never seen?</p>
+  <div class="key"><strong>Result.</strong> I do not reproduce the published accuracy: I get an R&sup2; of 0.64 to 0.65 against 0.78 to 0.82. On a balanced panel close to the paper's sample I get 0.69 to 0.74. A benchmark with no model, the district's own average yield, explains much of the skill.</div>
+  <p><a class="btn" href="https://github.com/upasanasen/india-rice-yield-replication" target="_blank" rel="noopener">View code and data</a><a class="btn" href="https://doi.org/10.1016/j.agsy.2024.104099" target="_blank" rel="noopener">Read the original paper</a></p>
+
+  <h2>Data</h2>
+  <ul>
+    <li>Kharif rice yield by district, 2001 to 2020: Directorate of Economics and Statistics, through the India Data Portal.</li>
+    <li>Climate: ERA5 monthly means from the Copernicus Climate Data Store. Six variables, May to November.</li>
+    <li>Vegetation: MODIS NDVI (MOD13A1), masked with the CROPGRIDS rice layer.</li>
+    <li>District boundaries: GADM 4.1.</li>
+  </ul>
+  <p>The yield file has 602 districts. I matched 565 of them to the boundary file: 487 by exact name, 31 by fuzzy matching and 47 by a hand-checked list of renamed districts. The full match table is in the repository.</p>
+
+  <h2>Method</h2>
+  <p>Seven variables over seven months give 49 features per district and year. I trained CatBoost, Random Forest, LightGBM and XGBoost on 2001 to 2018 and tested on 2019 and 2020, as the paper does. Experiment 1 adds Year and District to the features. Experiment 2 uses the climate and vegetation features only.</p>
+  <div class="code-block">train, test = t[t.year &lt;= 2018], t[t.year &gt;= 2019]
+dmean = train.groupby("GID_2").yield_t_ha.mean()      # district-mean benchmark
+gkf = GroupKFold(n_splits=5)                           # unseen-district test
+for tr, te in gkf.split(t, groups=t.GID_2): ...</div>
+
+  <h2>Replication</h2>
+  <figure class="figure"><img src="01_replication_vs_paper.png" alt="R squared of four models, paper against my replication"></figure>
+  <div class="table-wrap"><table>
+    <tr><th>Model</th><th>Exp. 1, paper</th><th>Exp. 1, mine</th><th>Exp. 2, paper</th><th>Exp. 2, mine</th></tr>
+    <tr><td>CatBoost</td><td>0.82</td><td>0.64</td><td>0.67</td><td>0.51</td></tr>
+    <tr><td>Random Forest</td><td>0.80</td><td>0.65</td><td>0.63</td><td>0.40</td></tr>
+    <tr><td>LightGBM</td><td>0.80</td><td>0.65</td><td>0.64</td><td>0.44</td></tr>
+    <tr><td>XGBoost</td><td>0.78</td><td>0.64</td><td>0.61</td><td>0.49</td></tr>
+  </table></div>
+  <p>My sample is larger than the paper's: 556 districts against 247. When I keep only the 266 districts with a complete 20-year record, R&sup2; rises to 0.69 to 0.74. That closes about half of the gap. The rest I cannot explain from the paper, which reports no model settings.</p>
+
+  <h2>My First Addition: the District-Mean Benchmark</h2>
+  <p>The paper's only baseline is a dummy model. I predict each district's 2019 and 2020 yield from its own 2001 to 2018 average instead.</p>
+  <figure class="figure"><img src="02_models_vs_district_mean.png" alt="RMSE of the models against the district-mean benchmark"></figure>
+  <p>The benchmark has an RMSE of 0.69 tonnes per hectare. Models that see only climate and vegetation data score 0.64 to 0.71, so two of the four do no better than the benchmark. With Year and District added, RMSE falls to about 0.54. Knowing the district matters more than knowing its weather.</p>
+
+  <h2>My Second Addition: Unseen Districts</h2>
+  <p>I held out whole districts, so no district appears in both training and test.</p>
+  <figure class="figure"><img src="03_unseen_districts.png" alt="R squared on held-out districts"></figure>
+  <p>R&sup2; is 0.53 to 0.58. The folds hold out districts, not years, so the model still sees other districts in the same year. This is an easier test than the 2019 and 2020 holdout.</p>
+
+  <h2>What Drives the Model</h2>
+  <figure class="figure"><img src="04_shap_random_forest.png" alt="SHAP feature importance for the Random Forest"></figure>
+  <p>Soil water and temperature in August lead. This agrees with the paper.</p>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>This is a replication from a written method, not from code. The district set, the MODIS product and the model settings can all differ from the original.</li>
+    <li>The "Kharif" label in the yield data has no rice rows for West Bengal, Assam or Kerala, so those states are not in the model.</li>
+    <li>37 districts could not be matched, most of them new districts in Telangana.</li>
+    <li>Two test years is a small test.</li>
+  </ul>
+
+  <h2>Tools used</h2>
+  <p>Python (pandas, xarray, geopandas, rasterio, scikit-learn, CatBoost, LightGBM, XGBoost, SHAP, matplotlib).</p>
+</article>
+<footer class="site-footer">
+  <span>Upasana Sen &middot; Sustainability portfolio</span>
+  <a href="/pm-sustainability-portfolio/">Back to portfolio</a>
+</footer>
+</body>
+</html>
