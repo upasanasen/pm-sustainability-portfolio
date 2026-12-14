@@ -2,7 +2,7 @@
   "source": "EUR-Lex CELLAR SPARQL",
   "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
   "queriedFrom": "2026-01-01",
-  "checkedAt": "2026-12-07T17:54:45+00:00",
+  "checkedAt": "2026-12-14T23:56:16+00:00",
   "terms": [
     "sustainability",
     "climate",
