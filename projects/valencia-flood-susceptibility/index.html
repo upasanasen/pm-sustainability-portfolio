@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GIS–AHP flood susceptibility mapping for the Valencia test AOI, validated against the observed 29 October 2024 DANA flood extent from Copernicus EMS EMSR773.">
+<title>SNOW — Valencia flood susceptibility: visual case study | Upasana Sen</title>
+<style>
+:root{--ink:#14211d;--paper:#f4f0e8;--white:#fffdf8;--muted:#5a6862;--line:rgba(20,33,29,.14);--forest:#2f5d4a;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.92rem}
+.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}
+.wrap{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 64px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.toolbar h1{font:400 clamp(1.8rem,4vw,2.6rem)/1.1 var(--serif);margin:0;letter-spacing:-.03em}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px rgba(20,33,29,.05)}
+.sheet header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #1f6f4a;padding-bottom:10px;margin-bottom:14px}
+.sheet h2{font-size:1.05rem;margin:0 0 8px;color:#14532d}
+.sheet .sub{font-size:.92rem;color:#44403c;margin-top:4px}
+.sheet .meta{font-size:.82rem;text-align:right;color:#57534e}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.card{border:1px solid #d6d3d1;border-radius:8px;padding:12px 14px;background:#fff}
+.sheet p,.sheet li{font-size:.92rem;line-height:1.45;margin:0 0 8px;color:#1c1917}
+.sheet ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{border-bottom:1px solid #e7e5e4;padding:6px 7px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:#44403c;font-weight:600}
+.figs{display:grid;grid-template-columns:1.35fr .85fr;gap:12px;margin-top:14px}
+.figure img{width:100%;height:auto;display:block;background:#fff;border:1px solid #eee;border-radius:6px}
+.caption{font-size:.78rem;color:#57534e;margin-top:6px}
+.key{background:#f4f6f3;border-left:3px solid var(--forest);padding:12px 16px;margin:0 0 14px}
+.sheet footer{margin-top:14px;font-size:.78rem;color:#57534e}
+.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.site-footer a{color:var(--forest)}
+@media(max-width:900px){.grid,.figs{grid-template-columns:1fr}.sheet header{flex-direction:column;align-items:flex-start}.sheet .meta{text-align:left}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/pm-sustainability-portfolio/">Upasana Sen</a>
+  <a class="back" href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <h1>SNOW — Valencia flood susceptibility: visual case study</h1>
+  </div>
+  <article class="sheet">
+    <header>
+      <div>
+        <h2 style="font-size:1.35rem;margin:0;">GIS–AHP mapping against the observed 2024 DANA flood</h2>
+        <div class="sub">Horta Sud / lower Poyo ravine test AOI, 30 m grid · Upasana Sen</div>
+      </div>
+      <div class="meta">
+        Open data only<br>
+        Validated on EMSR773 observed extent<br>
+        29 October 2024 DANA
+      </div>
+    </header>
+
+    <div class="key"><strong>Result.</strong> On the test AOI, the transferred GIS–AHP index reaches ROC AUC 0.792 against the satellite-derived observed flood extent. 67.58% of the observed flood falls in the High + Very High classes. The source study reports 67.8% overlap with EU Floods Directive hazard zones for its own area, against modelled zones rather than an observed event.</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Executive summary</h2>
+        <p>
+          This is a transferability test of a published GIS–AHP urban flood susceptibility framework,
+          applied to the Valencia region and validated against the observed flood extent of the
+          29 October 2024 DANA event (Copernicus EMS activation EMSR773).
+        </p>
+        <p>
+          The research question is whether the framework developed for Thessaloniki can be transferred
+          to Valencia, and how well its output corresponds to the observed 2024 flood. Most
+          susceptibility studies validate against modelled hazard maps or sparse historical point
+          inventories. Valencia 2024 offers a wall-to-wall, satellite-derived observed flood
+          delineation, allowing a ROC/AUC assessment against that observed extent.
+        </p>
+        <p>
+          The default test AOI covers the Horta Sud comarca and the lower Poyo ravine, the epicentre
+          of the 29 October 2024 flooding. Validation uses the EMSR773 DEL observed-event product
+          dated 2 November 2024.
+        </p>
+      </div>
+      <div class="card">
+        <h2>Headline validation, test AOI</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AOI</td><td>test</td></tr>
+              <tr><td>Resolution</td><td>30 m</td></tr>
+              <tr><td>ROC AUC</td><td><strong>0.792</strong></td></tr>
+              <tr><td>Flood capture, High + Very High</td><td><strong>0.6758</strong></td></tr>
+              <tr><td>Reference</td><td>EMSR773 DEL, 2 Nov 2024</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Values from the committed validation report. README headline figures: ROC AUC 0.79 and 67.6% of the observed flood in High + Very High.</p>
+      </div>
+    </div>
+
+    <div class="figs">
+      <div class="figure">
+        <img src="figures/susceptibility_map.png" alt="Five-class flood susceptibility map for the Valencia test AOI with the EMSR773 observed flood overlay">
+        <div class="caption">Five-class susceptibility map for the test AOI, with the EMSR773 observed flood in dark overlay. Title on the figure: Flood susceptibility — Valencia (GIS–AHP) vs. 29 Oct 2024 DANA observed extent, AUC=0.792. CRS: ETRS89 / UTM 30N.</div>
+      </div>
+      <div class="figure">
+        <img src="figures/roc_curve.png" alt="ROC curve of the susceptibility index against the EMSR773 observed flood, AUC 0.792">
+        <div class="caption">ROC of the continuous susceptibility index against the EMSR773 observed flood. AUC = 0.792, above the random diagonal.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Flood capture by susceptibility class</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Class</th><th>Name</th><th>Area (km²)</th><th>Share of AOI</th>
+              <th>Flooded (km²)</th><th>Share of flood</th><th>Flood rate in class</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Very Low</td><td>85.81</td><td>0.1358</td><td>0.58</td><td>0.0047</td><td>0.0067</td></tr>
+            <tr><td>2</td><td>Low</td><td>150.17</td><td>0.2376</td><td>8.17</td><td>0.066</td><td>0.0544</td></tr>
+            <tr><td>3</td><td>Moderate</td><td>181.18</td><td>0.2866</td><td>31.36</td><td>0.2535</td><td>0.1731</td></tr>
+            <tr><td>4</td><td>High</td><td>144.22</td><td>0.2282</td><td>47.12</td><td>0.3808</td><td>0.3267</td></tr>
+            <tr><td>5</td><td>Very High</td><td>70.69</td><td>0.1118</td><td>36.5</td><td>0.295</td><td>0.5164</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Class area and flood-capture statistics from the committed class table. Very High has the highest in-class flood rate (0.5164). High holds the largest share of the observed flood (0.3808).</p>
+    </div>
+
+    <div class="grid" style="margin-top:14px;">
+      <div class="card">
+        <h2>Method</h2>
+        <p>
+          Ten conditioning factors are each reclassified to a 1–5 susceptibility rating and combined
+          by weighted linear overlay with the paper’s published AHP weights. Continuous factors are
+          classified by Jenks natural breaks on the AOI’s own distribution. LULC and aspect follow
+          the paper’s ordinal schemes. The final index is classified into five classes (Jenks) and
+          validated against the rasterised EMSR773 observed-event polygons (ROC/AUC + per-class flood
+          capture).
+        </p>
+        <p>
+          The published weights are adopted unchanged as a transferability test. The eigenvector
+          solve of the published pairwise matrix is reproduced as verification: CR = 0.067 by the
+          standard Saaty CI/RI formula; the paper reports 0.098. The committed AHP report records
+          λmax 10.9043, CI 0.1005 and CR 0.0674.
+        </p>
+      </div>
+      <div class="card">
+        <h2>Published AHP weights</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Factor</th><th>Published weight</th><th>Solved weight</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>TWI</td><td>0.259</td><td>0.264</td></tr>
+              <tr><td>Slope</td><td>0.169</td><td>0.171</td></tr>
+              <tr><td>Drainage density</td><td>0.140</td><td>0.140</td></tr>
+              <tr><td>LULC</td><td>0.125</td><td>0.127</td></tr>
+              <tr><td>Distance from streams</td><td>0.089</td><td>0.089</td></tr>
+              <tr><td>NDVI</td><td>0.071</td><td>0.071</td></tr>
+              <tr><td>NDBI</td><td>0.056</td><td>0.053</td></tr>
+              <tr><td>Distance from roads</td><td>0.035</td><td>0.033</td></tr>
+              <tr><td>Elevation (DEM)</td><td>0.034</td><td>0.032</td></tr>
+              <tr><td>Aspect</td><td>0.020</td><td>0.019</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Published weights from the source paper (Table 2). Solved weights from the committed AHP report. README: the solve reproduces the published weights within ±0.005.</p>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px;">
+      <div class="card">
+        <h2>Data sources</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Layer</th><th>Source</th><th>License</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>DEM</td><td>Copernicus DEM GLO-30 (AWS Open Data)</td><td>© DLR/ESA, free use with attribution</td></tr>
+              <tr><td>Land cover</td><td>ESA WorldCover 2021 v200</td><td>CC BY 4.0</td></tr>
+              <tr><td>Streams, roads</td><td>OpenStreetMap via Overpass</td><td>ODbL</td></tr>
+              <tr><td>NDVI/NDBI</td><td>Sentinel-2 L2A COGs (Earth Search STAC)</td><td>Copernicus Sentinel data, free use</td></tr>
+              <tr><td>Validation</td><td>Copernicus EMS EMSR773 DEL observed event</td><td>© European Union, free use with attribution</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">All inputs are open and fetched by script. Sentinel-2 search window: 2024-08-15/2024-10-25, maximum cloud 20%. Optional substitute: 5 m Spanish national DTM (CNIG MDT05, CC BY 4.0 scne.es).</p>
+      </div>
+      <div class="card">
+        <h2>Index class shares on the AOI</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Class</th><th>Share of AOI</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1 Very Low</td><td>0.136</td></tr>
+              <tr><td>2 Low</td><td>0.238</td></tr>
+              <tr><td>3 Moderate</td><td>0.287</td></tr>
+              <tr><td>4 High</td><td>0.228</td></tr>
+              <tr><td>5 Very High</td><td>0.112</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Jenks class shares from the committed AHP report. Index breaks: 1.1033, 2.1834, 2.6636, 3.0987, 3.5591, 4.6553.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Deviations from the source paper</h2>
+      <ul>
+        <li>Study area: Valencia (Turia/Magro/Poyo systems) instead of Thessaloniki.</li>
+        <li>Validation: observed satellite-derived flood extent (EMSR773) instead of historical flood points; metric is ROC/AUC + class capture.</li>
+        <li>AHP weights: the published weights are adopted unchanged. CR = 0.067 here; the paper reports 0.098.</li>
+        <li>Land cover: ESA WorldCover 10 m instead of CORINE 100 m. WorldCover cannot separate industrial from residential built-up, so all built-up is rated 4 (paper: industrial 4, other built-up 3).</li>
+        <li>Class breaks: Jenks breaks computed on this AOI’s factor distributions rather than the paper’s Thessaloniki-specific value ranges (Table A2).</li>
+        <li>Permanent water masked: the sea and the Albufera lagoon are excluded from the susceptibility map and validation.</li>
+        <li>Drainage density approximated as stream length per unit area in a 1 km circular moving window over the rasterised OSM network.</li>
+        <li>Streams/roads from OSM rather than EU-Hydro.</li>
+        <li>DEM: Copernicus GLO-30 by default (paper: 25 m national DEM); MDT05 5 m supported as a drop-in.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Limitations and data sources</h2>
+      <p>
+        Results reported here are for the test AOI (Horta Sud / lower Poyo ravine) on a 30 m grid,
+        not the full EMSR773 study area. The susceptibility index is a transfer of published
+        Thessaloniki AHP weights, with the deviations listed above. Validation is against the
+        Copernicus EMS EMSR773 DEL observed event of 2 November 2024, close to peak flood extent.
+        Permanent water is masked. WorldCover built-up is rated as a single class. Drainage density
+        is a 1 km moving-window approximation on the OSM network.
+      </p>
+      <p>
+        Sources: Land 2026, 15(6), 1089 (CC BY); Copernicus EMS EMSR773; Copernicus DEM GLO-30;
+        ESA WorldCover 2021 v200; OpenStreetMap; Sentinel-2 L2A; Remote Sensing 2025, 17(13), 2145
+        (assessment of the October 2024 event); JRC river flood hazard maps.
+      </p>
+    </div>
+    <footer>
+      Sources: Copernicus EMS EMSR773 · Copernicus DEM GLO-30 · ESA WorldCover 2021 · OpenStreetMap · Sentinel-2 L2A.
+    </footer>
+  </article>
+</main>
+<footer class="site-footer">
+  <span>Upasana Sen · Sustainability portfolio</span>
+  <a href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</footer>
+</body>
+</html>

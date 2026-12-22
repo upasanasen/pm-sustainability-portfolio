@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Exploratory analysis of Washington State's electric vehicle fleet from WA Department of Licensing registration data: adoption, BEV share, battery range, geography, utilities, and CAFV eligibility.">
+<title>TESLA — Washington EV adoption: visual case study | Upasana Sen</title>
+<style>
+:root{--ink:#14211d;--paper:#f4f0e8;--white:#fffdf8;--muted:#5a6862;--line:rgba(20,33,29,.14);--forest:#2f5d4a;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.site-header{background:#1a2e28;color:#fff;padding:14px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:.92rem}
+.brand{font-weight:600;text-decoration:none;color:#fff}.back{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff80}
+.wrap{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,32px) 64px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.toolbar h1{font:400 clamp(1.8rem,4vw,2.6rem)/1.1 var(--serif);margin:0;letter-spacing:-.03em}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 30px rgba(20,33,29,.05)}
+.sheet header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-bottom:3px solid #1f6f4a;padding-bottom:10px;margin-bottom:14px}
+.sheet h2{font-size:1.05rem;margin:0 0 8px;color:#14532d}
+.sheet .sub{font-size:.92rem;color:#44403c;margin-top:4px}
+.sheet .meta{font-size:.82rem;text-align:right;color:#57534e}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+.card{border:1px solid #d6d3d1;border-radius:8px;padding:12px 14px;background:#fff}
+.sheet p,.sheet li{font-size:.92rem;line-height:1.45;margin:0 0 8px;color:#1c1917}
+.sheet ul{margin:.4rem 0 .8rem;padding-left:1.2rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{border-bottom:1px solid #e7e5e4;padding:6px 7px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:#44403c;font-weight:600}
+.walk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.figure img{width:100%;height:auto;display:block;background:#fff;border:1px solid #eee;border-radius:6px}
+.caption{font-size:.78rem;color:#57534e;margin-top:6px}
+.key{background:#f4f6f3;border-left:3px solid var(--forest);padding:12px 16px;margin:0 0 14px}
+.sheet footer{margin-top:14px;font-size:.78rem;color:#57534e}
+.site-footer{border-top:1px solid var(--line);padding:18px clamp(16px,4vw,40px);font-size:.82rem;color:#666;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.site-footer a{color:var(--forest)}
+@media(max-width:900px){.grid,.walk{grid-template-columns:1fr}.sheet header{flex-direction:column;align-items:flex-start}.sheet .meta{text-align:left}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/pm-sustainability-portfolio/">Upasana Sen</a>
+  <a class="back" href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <h1>TESLA — Washington EV adoption: visual case study</h1>
+  </div>
+  <article class="sheet">
+    <header>
+      <div>
+        <h2 style="font-size:1.35rem;margin:0;">Electric vehicle adoption in Washington State</h2>
+        <div class="sub">Snapshot of currently registered BEVs and PHEVs · Upasana Sen</div>
+      </div>
+      <div class="meta">
+        WA Department of Licensing<br>
+        Electric Vehicle Population Data<br>
+        R · tidyverse · ggplot2
+      </div>
+    </header>
+
+    <div class="key"><strong>Result.</strong> The cleaned snapshot holds 293,432 Washington registrations. BEVs are 80.8% of the fleet. Tesla is 41.1%. King County holds 48.4%. Median verified BEV range is 215 miles. 65.4% of vehicles have range not yet researched, and 26.6% are marked CAFV eligible. BEV share of MY2025 registrations is 79.8%.</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Executive summary</h2>
+        <p>
+          This is an exploratory analysis of Washington State’s electric vehicle fleet, built in R
+          with the tidyverse, using the Electric Vehicle Population Data published by the WA
+          Department of Licensing. The analysis looks at EV adoption through an energy and
+          transportation policy lens: how fast the fleet is growing, whether the market is shifting
+          from plug-in hybrids to fully electric vehicles, how battery technology has improved,
+          where adoption is concentrated geographically, and which electric utilities will carry
+          the resulting grid load.
+        </p>
+        <p>
+          README snapshot: about 293,000 EVs registered in Washington State. Adoption is growing
+          exponentially. Registrations by model year roughly doubled every two years through the
+          early 2020s, with model year 2023 alone accounting for over 60,000 vehicles still on the
+          road.
+        </p>
+      </div>
+      <div class="card">
+        <h2>Summary statistics</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Total WA registrations</td><td>293,432</td></tr>
+              <tr><td>BEV share of fleet</td><td>0.808</td></tr>
+              <tr><td>Tesla share of fleet</td><td>0.411</td></tr>
+              <tr><td>King County share</td><td>0.484</td></tr>
+              <tr><td>CAFV eligible share</td><td>0.266</td></tr>
+              <tr><td>Range not yet researched share</td><td>0.654</td></tr>
+              <tr><td>Median verified BEV range (miles)</td><td>215</td></tr>
+              <tr><td>BEV share of MY2025 registrations</td><td>0.798</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">Committed summary statistics from the analysis run. Shares are stored as proportions.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Dataset and methodology</h2>
+      <p>
+        Source: Washington State Department of Licensing, Electric Vehicle Population Data, via
+        data.wa.gov / data.gov. Public domain. The dataset is a snapshot of battery electric (BEV)
+        and plug-in hybrid (PHEV) vehicles currently registered with the WA Department of Licensing,
+        not a sales history. Counts by model year reflect vehicles still on the road today, and the
+        newest model years are incomplete because registrations are still arriving.
+      </p>
+      <ul>
+        <li>Keep only vehicles registered in Washington State. A small number of records (~760) registered outside Washington are excluded.</li>
+        <li>An Electric Range of 0 means “not yet researched” by DOL, not a true zero. These are recoded to missing so range statistics stay honest. Range trend charts are limited to model years with at least 100 verified ranges.</li>
+        <li>Vehicles located in overlapping utility territories are listed under multiple utilities (pipe-separated); the utility analysis counts them for each utility.</li>
+        <li>Model years at the edge of the snapshot are flagged as partial rather than dropped. Complete years used for the BEV-share chart run through 2025.</li>
+      </ul>
+    </div>
+
+    <div class="walk">
+      <div class="card figure">
+        <h2>1. Adoption by model year</h2>
+        <img src="figures/01_adoption_by_model_year.png" alt="Stacked bars of Washington EV registrations by model year, BEV and PHEV">
+        <div class="caption">Washington’s EV fleet has grown exponentially. Registered vehicles by model year and type, from 2011. The dashed line marks partial model years. Model year 2023 is the peak bar and, per the README, accounts for over 60,000 vehicles still on the road.</div>
+      </div>
+      <div class="card figure">
+        <h2>2. BEV share of registrations</h2>
+        <img src="figures/02_bev_share_trend.png" alt="Line chart of BEV share of EV registrations by model year through 2025">
+        <div class="caption">Fully electric vehicles are winning out over plug-in hybrids. BEV share of EV registrations by model year, complete years only, through 2025. README: BEV share of recent model-year registrations has held near 80–88%. Summary statistics: BEV share of MY2025 registrations is 0.798.</div>
+      </div>
+      <div class="card figure">
+        <h2>3. Top manufacturers</h2>
+        <img src="figures/03_top_manufacturers.png" alt="Horizontal bars of the top 10 EV manufacturers in Washington, split by BEV and PHEV">
+        <div class="caption">Tesla dominates Washington’s EV fleet. Top 10 manufacturers by registered vehicles, split into BEV and PHEV. Summary statistics: Tesla share of the fleet is 0.411. Chevrolet, Ford, Nissan, Kia, Toyota, BMW, Hyundai, Rivian and Volvo complete the top 10.</div>
+      </div>
+      <div class="card figure">
+        <h2>4. Top counties</h2>
+        <img src="figures/04_top_counties.png" alt="Horizontal bars of the top 10 Washington counties by registered EVs, with fleet-share labels">
+        <div class="caption">EV adoption is heavily concentrated in the Puget Sound region. Top 10 counties by registered EVs; labels are share of the state fleet. Chart labels: King 48.4%, Snohomish 12.7%, Pierce 8.4%, Clark 6.3%, Thurston 3.7%, Kitsap 3.5%, Spokane 2.9%, Whatcom 2.5%, Benton 1.5%, Skagit 1.2%. README: King County alone holds 48% of the state’s EVs; the top four counties (King, Snohomish, Pierce, Clark) hold roughly three quarters.</div>
+      </div>
+      <div class="card figure">
+        <h2>5. CAFV eligibility</h2>
+        <img src="figures/05_cafv_eligibility.png" alt="Bar chart of Clean Alternative Fuel Vehicle eligibility status for Washington EVs">
+        <div class="caption">Most of the fleet hasn’t been assessed for clean-fuel incentives. Chart labels: Not yet researched 65%, CAFV eligible 27%, Not eligible (low range) 8%. “Not yet researched” means DOL has not verified the battery range for these models. README: 65% of vehicles are marked eligibility not researched because DOL stopped verifying battery ranges for most post-2020 models.</div>
+      </div>
+      <div class="card figure">
+        <h2>6. BEV range trend</h2>
+        <img src="figures/06_bev_range_trend.png" alt="Line chart of median EPA electric range of BEVs, model years 2011 to 2021">
+        <div class="caption">BEV ranges roughly tripled in a decade. Median EPA electric range of BEVs, model years 2011–2021, with at least 100 verified ranges per year. Point size is the number of vehicles with verified range. README: median verified BEV range rose from ~75 miles (MY2011) to well over 200 miles (MY2017 onward). DOL stopped verifying ranges for most post-2020 vehicles, so recent model years are excluded. Summary statistics: median verified BEV range is 215 miles.</div>
+      </div>
+      <div class="card figure">
+        <h2>7. Range distribution</h2>
+        <img src="figures/07_range_distribution.png" alt="Histogram of verified electric range for BEVs and PHEVs">
+        <div class="caption">PHEVs cluster under 50 miles; BEVs spread far beyond 200. Distribution of verified electric range by vehicle type, 15-mile bins. Vehicles with range recoded from 0 to missing are omitted.</div>
+      </div>
+      <div class="card figure">
+        <h2>8. Top utilities</h2>
+        <img src="figures/08_top_utilities.png" alt="Horizontal bars of the top 10 electric utilities by EVs in their Washington service territory">
+        <div class="caption">A handful of utilities serve most of Washington’s EV load. Top 10 electric utilities by EVs in their service territory. Vehicles mapped to overlapping territories are counted for each utility. README: Puget Sound Energy, Tacoma Power, Bonneville Power Administration, and Seattle City Light territories cover the large majority of registered EVs — a concrete input for load forecasting and charging-infrastructure planning. Chart labels use PUGET SOUND ENERGY INC, CITY OF TACOMA - (WA), BONNEVILLE POWER ADMINISTRATION, and CITY OF SEATTLE - (WA).</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Key takeaways</h2>
+      <ul>
+        <li>Adoption is growing exponentially. Registrations by model year roughly doubled every two years through the early 2020s, with model year 2023 alone accounting for over 60,000 vehicles still on the road.</li>
+        <li>The market has decisively chosen full electrification. Battery electric vehicles (BEVs) make up 81% of the fleet, and their share of recent model-year registrations has held near 80–88%, squeezing out plug-in hybrids.</li>
+        <li>Battery ranges roughly tripled in a decade. Median verified BEV range rose from ~75 miles (MY2011) to well over 200 miles (MY2017 onward).</li>
+        <li>Adoption is heavily concentrated. King County alone holds 48% of the state’s EVs; the top four counties (King, Snohomish, Pierce, Clark) hold roughly three quarters.</li>
+        <li>Grid impact falls on a few utilities. Puget Sound Energy, Tacoma Power, Bonneville Power Administration, and Seattle City Light territories cover the large majority of registered EVs.</li>
+        <li>Incentive data lags the fleet. 65% of vehicles are marked “eligibility not researched” for Clean Alternative Fuel Vehicle (CAFV) status because DOL stopped verifying battery ranges for most post-2020 models — a meaningful gap for anyone using this field for policy evaluation.</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <h2>Limitations and data sources</h2>
+      <ul>
+        <li>The dataset is a snapshot of currently registered vehicles, not a sales history. Counts by model year reflect vehicles still on the road today, and the newest model years are incomplete.</li>
+        <li>Electric Range of 0 means “not yet researched” by DOL, not a true zero-mile range. Range statistics omit those records. Range trend charts require at least 100 verified ranges per model year.</li>
+        <li>About 760 records registered outside Washington are excluded.</li>
+        <li>Utility counts double-count vehicles in overlapping territories.</li>
+        <li>CAFV eligibility is incomplete for most of the current fleet, so that field is a weak basis for incentive evaluation.</li>
+      </ul>
+      <p>
+        Source: Washington State Department of Licensing, Electric Vehicle Population Data
+        (data.wa.gov / data.gov). Public domain.
+      </p>
+    </div>
+    <footer>
+      Source: WA Dept. of Licensing, Electric Vehicle Population Data (data.wa.gov).
+    </footer>
+  </article>
+</main>
+<footer class="site-footer">
+  <span>Upasana Sen · Sustainability portfolio</span>
+  <a href="/pm-sustainability-portfolio/">&larr; Back to portfolio</a>
+</footer>
+</body>
+</html>
