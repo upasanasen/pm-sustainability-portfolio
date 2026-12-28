@@ -2,7 +2,7 @@
   "source": "EUR-Lex CELLAR SPARQL",
   "endpoint": "https://publications.europa.eu/webapi/rdf/sparql",
   "queriedFrom": "2026-01-01",
-  "checkedAt": "2026-12-21T13:50:42+00:00",
+  "checkedAt": "2026-12-28T15:08:22+00:00",
   "terms": [
     "sustainability",
     "climate",
@@ -17,19 +17,19 @@
     {
       "reviewStatus": "unverified",
       "layer": "laws",
-      "celex": "32026L2610",
-      "title": "Directive (EU) 2026/2610 of the European Parliament and of the Council of 25 November 2026 amending Directive 1999/62/EC as regards the variation of charges for heavy-duty vehicles based on their CO2 emissions and to clarify and simplify certain provisions (Text with EEA relevance)",
-      "date": "2026-11-25",
-      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2610",
+      "celex": "32026R2825",
+      "title": "Regulation (EU) 2026/2825 of the European Parliament and of the Council of 16 December 2026 amending Regulation (EU) 2024/1787 on the reduction of methane emissions in the energy sector as regards the postponement of certain obligations (Text with EEA relevance)",
+      "date": "2026-12-16",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R2825",
       "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
     },
     {
       "reviewStatus": "unverified",
       "layer": "laws",
-      "celex": "32025R1706R(02)",
-      "title": "Corrigendum to Commission Implementing Regulation (EU)\u00a02025/1706 of 25\u00a0July 2025 laying down rules, procedures and testing methodologies for the application of Regulation (EU)\u00a02024/1257 as regards exhaust and evaporative emission type-approval, in-vehicle battery durability, electric vehicle range at low temperature and electrified vehicle system power of vehicles of categories M1 and N1 and amending Implementing Regulation (EU)\u00a02020/683 (OJ\u00a0L, 2025/1706, 5.9.2025)",
-      "date": "2026-11-19",
-      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1706R%2802%29",
+      "celex": "32026L2610",
+      "title": "Directive (EU) 2026/2610 of the European Parliament and of the Council of 25 November 2026 amending Directive 1999/62/EC as regards the variation of charges for heavy-duty vehicles based on their CO2 emissions and to clarify and simplify certain provisions (Text with EEA relevance)",
+      "date": "2026-11-25",
+      "sourceUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026L2610",
       "note": "Candidate only. Do not copy into laws.json until the title, date and scope have been read on EUR-Lex."
     },
     {
