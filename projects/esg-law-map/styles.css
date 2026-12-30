@@ -74,10 +74,11 @@ h1, h2, h3, p { margin-top: 0; }
 h1 {
   font-family: var(--display);
   font-weight: 500;
-  font-size: clamp(42px, 6vw, 72px);
-  line-height: 0.95;
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.08;
   letter-spacing: 0;
   margin: 0 0 14px;
+  overflow-wrap: anywhere;
 }
 .lede { max-width: 680px; color: #2b3a34; font-size: 17px; margin-bottom: 22px; }
 
